@@ -74,6 +74,12 @@ function showQuestion() {
     updateLastUpdated();
     waitingForAnswer = false;
     running = false;
+    
+    // Redirect to results page after 2 seconds
+    setTimeout(() => {
+      window.location.href = "Kuesioner.html";
+    }, 2000);
+    
     return;
   }
 
