@@ -1,0 +1,51 @@
+body {
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f5f5f5;
+}
+
+.container {
+  width: 600px;
+  text-align: center;
+}
+
+.video-wrap {
+  position: relative;
+}
+
+canvas {
+  width: 100%;
+}
+
+.recording-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: red;
+  color: white;
+  padding: 5px 10px;
+  display: none;
+}
+
+.recording-badge.active {
+  display: block;
+}
+
+button {
+  margin: 5px;
+  padding: 10px;
+}
+
+.conf-bar {
+  height: 10px;
+  background: #ddd;
+}
+
+.conf-fill {
+  height: 100%;
+  width: 0%;
+  background: green;
+}

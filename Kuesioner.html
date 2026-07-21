@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hasil Kuesioner</title>
+  <link rel="stylesheet" href="Kuesioner hasil.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Hasil Kuesioner</h1>
+
+    <p class="subtitle">
+      Berikut adalah hasil jawaban responden:
+    </p>
+
+    <table id="resultTable">
+      <thead>
+        <tr>
+          <th>Pertanyaan</th>
+          <th>Setuju</th>
+          <th>Tidak Setuju</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div>
+      <p class="timestamp">
+        Data terakhir diperbarui pada: <span id="lastUpdated"></span>
+      </p>
+    </div>
+
+    <br>
+
+    <div class="button-group">
+      <button id="downloadBtn" class="btn-download">
+        Download Hasil Kuesioner
+      </button>
+
+      <button id="restartBtn" class="btn-restart">
+        Restart
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const tableBody = document.querySelector("#resultTable tbody");
+    const lastUpdatedEl = document.getElementById("lastUpdated");
+
+    const questionList = [
+      { id: 1, text: "Apakah kamu menyadari adanya perubahan iklim di dunia saat ini?" },
+      { id: 2, text: "Apakah kamu percaya manusia berperan dalam perubahan iklim?" },
+      { id: 3, text: "Apakah kamu setuju bahwa pemerintah harus bertindak lebih tegas untuk mengatasi perubahan iklim?" },
+      { id: 4, text: "Apakah menurutmu dampak perubahan iklim akan semakin parah di masa depan?" },
+      { id: 5, text: "Apakah sekarang sudah terlambat untuk mencegah dampak perubahan iklim yang lebih buruk?" },
+      { id: 6, text: "Apakah kamu percaya bahwa teknologi dapat membantu mengatasi perubahan iklim?" },
+      { id: 7, text: "Apakah kamu merasa bahwa teknologi dapat berdampak buruk pada lingkungan?" }
+    ];
+
+    let savedData = JSON.parse(localStorage.getItem("quizData")) || [];
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+
+      questionList.forEach((q) => {
+        const row = document.createElement("tr");
+
+        const data = savedData.find(item => item.id === q.id);
+
+        row.innerHTML = `
+          <td>${q.id}. ${q.text}</td>
+          <td>${data ? data.setuju : 0}</td>
+          <td>${data ? data.tidakSetuju : 0}</td>
+        `;
+
+        tableBody.appendChild(row);
+      });
+
+      lastUpdatedEl.textContent = new Date().toLocaleString("id-ID");
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(18);
+  doc.text("HASIL KUESIONER", 14, 20);
+
+  doc.setFontSize(11);
+  doc.text("Berikut adalah hasil jawaban responden:", 14, 28);
+
+  const tableColumn = ["Pertanyaan", "Setuju", "Tidak Setuju"];
+  const tableRows = [];
+
+  questionList.forEach((q) => {
+    const data = savedData.find(item => item.id === q.id);
+
+    tableRows.push([
+      `${q.id}. ${q.text}`,
+      data ? data.setuju : 0,
+      data ? data.tidakSetuju : 0
+    ]);
+  });
+
+  doc.autoTable({
+    startY: 40,
+    head: [tableColumn],
+    body: tableRows,
+    styles: {
+      fontSize: 9
+    },
+    headStyles: {
+      fillColor: [47, 62, 44] 
+  }});
+
+  doc.save("hasil_kuesioner.pdf");
+});
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+
+      const emptyData = questionList.map(q => ({
+        id: q.id,
+        setuju: 0,
+        tidakSetuju: 0
+      }));
+
+      localStorage.setItem("quizData", JSON.stringify(emptyData));
+
+      savedData = emptyData;
+      renderTable();
+    });
+
+    window.addEventListener("storage", () => {
+      savedData = JSON.parse(localStorage.getItem("quizData")) || [];
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+
+</body>
+</html>

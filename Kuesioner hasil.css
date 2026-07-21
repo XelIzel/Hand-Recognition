@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #788e6a 0%, #788e6a 100%);
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px; 
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    max-width: 900px; 
+    width: 100%;
+
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+#resultTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+#resultTable th {
+    background: #2f3e2c;
+    color: white;
+    padding: 12px;
+}
+
+#resultTable td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+#resultTable tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+#resultTable tr:hover {
+    background: #e0e0e0;
+    transition: 0.2s;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.restart-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-download {
+    background: #250404;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-restart {
+    background: #250404;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-download:hover {
+    background: #3a0a0a;
+}
+
+.btn-restart:hover {
+    background: #3a0a0a;
+}
