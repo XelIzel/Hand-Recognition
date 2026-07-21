@@ -71,7 +71,6 @@ let waitingForAnswer = false;
 function showQuestion() {
   if (currentIndex >= shuffledQuestions.length) {
     showPing("Terima kasih sudah berpartisipasi! 🙏");
-    updateLastUpdated();
     waitingForAnswer = false;
     running = false;
     
