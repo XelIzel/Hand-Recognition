@@ -81,7 +81,13 @@
         tableBody.appendChild(row);
       });
 
-      lastUpdatedEl.textContent = new Date().toLocaleString("id-ID");
+      // Tampilkan timestamp dari localStorage
+      const lastUpdated = localStorage.getItem("lastUpdated");
+      if (lastUpdated) {
+        lastUpdatedEl.textContent = new Date(lastUpdated).toLocaleString("id-ID");
+      } else {
+        lastUpdatedEl.textContent = new Date().toLocaleString("id-ID");
+      }
     }
 
     document.getElementById('downloadBtn').addEventListener('click', () => {
@@ -130,6 +136,7 @@
       }));
 
       localStorage.setItem("quizData", JSON.stringify(emptyData));
+      localStorage.removeItem("lastUpdated");
 
       savedData = emptyData;
       renderTable();
